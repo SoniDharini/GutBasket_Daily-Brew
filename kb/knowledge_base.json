@@ -1,0 +1,102 @@
+[
+  {
+    "id": "kb-001",
+    "topic": "storage",
+    "text": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening."
+  },
+  {
+    "id": "kb-002",
+    "topic": "brewing",
+    "text": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain."
+  },
+  {
+    "id": "kb-003",
+    "topic": "health-safety",
+    "text": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, advise the customer to consult their doctor. Never give medical advice."
+  },
+  {
+    "id": "kb-004",
+    "topic": "orders",
+    "text": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team."
+  },
+  {
+    "id": "kb-005",
+    "topic": "caffeine",
+    "text": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg."
+  },
+  {
+    "id": "kb-006",
+    "topic": "products",
+    "text": "Daily Brew sells bottled cold brew (200 ml and 500 ml), whole-bean coffee (250 g and 500 g), and instant coffee sachets (10-pack and 30-pack)."
+  },
+  {
+    "id": "kb-007",
+    "topic": "products",
+    "text": "Our signature cold brew uses medium-roast Arabica beans. Whole beans are available in medium roast and dark roast. Instant coffee is made from spray-dried Arabica."
+  },
+  {
+    "id": "kb-008",
+    "topic": "brewing",
+    "text": "For drip or pour-over with Daily Brew beans, use about 15 g coffee per 250 ml hot water at 92–96°C. Avoid boiling water to prevent bitterness."
+  },
+  {
+    "id": "kb-009",
+    "topic": "brewing",
+    "text": "For French press, use a coarse grind, 1:15 coffee-to-water ratio, steep 4 minutes, then press slowly. Do not leave brewed coffee sitting on the grounds."
+  },
+  {
+    "id": "kb-010",
+    "topic": "storage",
+    "text": "Unopened cold brew bottles stay best until the printed best-before date when kept refrigerated. Do not freeze cold brew; freezing can change flavour and texture."
+  },
+  {
+    "id": "kb-011",
+    "topic": "ingredients",
+    "text": "Daily Brew cold brew ingredients: filtered water and coffee. No added sugar, dairy, or artificial flavours in the original unsweetened cold brew."
+  },
+  {
+    "id": "kb-012",
+    "topic": "caffeine",
+    "text": "Caffeine varies by brew strength. Our concentrated cold brew intended for dilution has about 200 mg caffeine per 100 ml concentrate; dilute as directed on the label."
+  },
+  {
+    "id": "kb-013",
+    "topic": "offers",
+    "text": "First-time online customers can use code BREWFIRST for 10% off their first order. Offers cannot be combined with other discounts unless stated."
+  },
+  {
+    "id": "kb-014",
+    "topic": "offers",
+    "text": "Subscribe-and-save gives 15% off recurring cold brew or bean deliveries. You can skip, pause, or cancel a subscription from your account before the next billing date."
+  },
+  {
+    "id": "kb-015",
+    "topic": "payments",
+    "text": "We accept UPI, major credit and debit cards, net banking, and cash on delivery for eligible pin codes. Gift cards are accepted online only."
+  },
+  {
+    "id": "kb-016",
+    "topic": "shipping",
+    "text": "Standard shipping is free on orders above ₹499. Below ₹499, a flat shipping fee of ₹49 applies. Express shipping (1–3 business days after dispatch) is available at checkout for an extra fee where offered."
+  },
+  {
+    "id": "kb-017",
+    "topic": "orders",
+    "text": "You will receive an order confirmation email and SMS after checkout. Tracking details are shared once the order ships. Keep your order number ready when contacting support."
+  },
+  {
+    "id": "kb-018",
+    "topic": "cancellation",
+    "text": "You can cancel an order free of charge before it ships. Once shipped, cancellation is not available; you may refuse delivery or request a return after delivery where eligible."
+  },
+  {
+    "id": "kb-019",
+    "topic": "refunds",
+    "text": "Eligible refunds are processed to the original payment method within 5–7 business days after approval. COD refunds are issued via bank transfer after you share account details with support."
+  },
+  {
+    "id": "kb-020",
+    "topic": "damaged-products",
+    "text": "If a product arrives damaged, leaky, or incorrect, contact support within 48 hours of delivery with your order number and clear photos. We will arrange a replacement or refund as applicable."
+  }
+]

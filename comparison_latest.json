@@ -1,0 +1,153 @@
+{
+  "baseline": {
+    "version": "baseline",
+    "n_questions": 15,
+    "avg_input_tokens": 1011.6,
+    "avg_output_tokens": 87.6,
+    "avg_latency_s": 2.0229,
+    "total_llm_calls": 19,
+    "total_retry_attempts": 4,
+    "failed": [],
+    "truncated": [],
+    "ok_statuses": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15"
+    ],
+    "incomplete_token_measurements": [],
+    "measurement_complete": true,
+    "cached_token_rows_present": 3,
+    "avg_cached_tokens_when_present": 768.0,
+    "cost": {
+      "status": "pending",
+      "cost_per_1000_INR": null,
+      "reason": "Missing pricing/exchange-rate configuration or incomplete token averages.",
+      "pricing_date": null,
+      "formula": "cost_per_1000_INR = ((avg_input_tokens * input_price_per_million + avg_output_tokens * output_price_per_million) / 1_000_000) * 1000 * USD_TO_INR"
+    },
+    "strategies": {
+      "full_kb": 15
+    }
+  },
+  "optimized": {
+    "version": "optimized",
+    "n_questions": 15,
+    "avg_input_tokens": 306.0,
+    "avg_output_tokens": 67.4667,
+    "avg_latency_s": 0.5781,
+    "total_llm_calls": 13,
+    "total_retry_attempts": 0,
+    "failed": [],
+    "truncated": [],
+    "ok_statuses": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15"
+    ],
+    "incomplete_token_measurements": [],
+    "measurement_complete": true,
+    "cached_token_rows_present": 1,
+    "avg_cached_tokens_when_present": 256.0,
+    "cost": {
+      "status": "pending",
+      "cost_per_1000_INR": null,
+      "reason": "Missing pricing/exchange-rate configuration or incomplete token averages.",
+      "pricing_date": null,
+      "formula": "cost_per_1000_INR = ((avg_input_tokens * input_price_per_million + avg_output_tokens * output_price_per_million) / 1_000_000) * 1000 * USD_TO_INR"
+    },
+    "strategies": {
+      "retrieval": 12,
+      "full_kb_fallback": 1,
+      "rule_based": 2
+    }
+  },
+  "baseline_manual": {
+    "version": "baseline",
+    "total_rows": 15,
+    "good": 0,
+    "bad": 0,
+    "pending": 15,
+    "other": 0,
+    "evaluated": 0,
+    "good_out_of_15": "0/15",
+    "scoring_complete": false
+  },
+  "optimized_manual": {
+    "version": "optimized",
+    "total_rows": 15,
+    "good": 0,
+    "bad": 0,
+    "pending": 15,
+    "other": 0,
+    "evaluated": 0,
+    "good_out_of_15": "0/15",
+    "scoring_complete": false
+  },
+  "input_token_reduction_pct": 69.75,
+  "estimated_cost_reduction_pct": null,
+  "comparison_complete": false,
+  "notes": {
+    "manual_scores_pending": 30,
+    "cost_pending": true,
+    "cached_tokens": "Provider cached_tokens recorded when present in usage metadata. Published cache discounts are NOT applied unless explicitly configured; cost uses full prompt+completion token averages.",
+    "free_tier_vs_production": "Actual free-tier spend may be $0 under Groq free limits; estimated cost_per_1000_INR is a production pricing projection only.",
+    "run_variance": "Each version was benchmarked once; tokens/latency/quality can vary between runs."
+  },
+  "baseline_metadata": {
+    "version": "baseline",
+    "executed_at_utc": "2026-12-12T11:19:19.617291+00:00",
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0.2,
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1024,
+    "kb_path": "kb/knowledge_base.json",
+    "kb_sha256_16": "1671dfde05cd41fa",
+    "questions_path": "eval/questions.txt",
+    "questions_sha256_16": "46bf142ee6f68549",
+    "expected_sha256_16": "51bfb6b90acb4473",
+    "latency_includes": "classification, retrieval, LLM execution, and retry waits; excludes intentional between-question pauses",
+    "pricing_configured": false
+  },
+  "optimized_metadata": {
+    "version": "optimized",
+    "executed_at_utc": "2026-12-12T12:05:01.882203+00:00",
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0.2,
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1024,
+    "kb_path": "kb/knowledge_base.json",
+    "kb_sha256_16": "1671dfde05cd41fa",
+    "questions_path": "eval/questions.txt",
+    "questions_sha256_16": "46bf142ee6f68549",
+    "expected_sha256_16": "51bfb6b90acb4473",
+    "latency_includes": "classification, retrieval, LLM execution, and retry waits; excludes intentional between-question pauses",
+    "pricing_configured": false,
+    "cost_formula": "cost_per_1000_INR = ((avg_input_tokens * input_price_per_million + avg_output_tokens * output_price_per_million) / 1_000_000) * 1000 * USD_TO_INR"
+  },
+  "formula": "cost_per_1000_INR = ((avg_input_tokens * input_price_per_million + avg_output_tokens * output_price_per_million) / 1_000_000) * 1000 * USD_TO_INR",
+  "pricing_source": "https://groq.com/pricing"
+}

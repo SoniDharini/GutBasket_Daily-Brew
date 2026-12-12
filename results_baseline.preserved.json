@@ -1,0 +1,448 @@
+{
+  "metadata": {
+    "version": "baseline",
+    "executed_at_utc": "2026-12-12T11:19:19.617291+00:00",
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0.2,
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1024,
+    "kb_path": "kb/knowledge_base.json",
+    "kb_sha256_16": "1671dfde05cd41fa",
+    "questions_path": "eval/questions.txt",
+    "questions_sha256_16": "46bf142ee6f68549",
+    "expected_sha256_16": "51bfb6b90acb4473",
+    "latency_includes": "classification, retrieval, LLM execution, and retry waits; excludes intentional between-question pauses",
+    "pricing_configured": false
+  },
+  "results": [
+    {
+      "question": "How do I make cold brew at home?",
+      "answer": "For a simple cold brew at home, follow these steps:\n\n1. **Coffee to Water Ratio**  \n   Mix **1 part coarse‑ground coffee** with **8 parts cold water**.  \n   (e.g., 100 g coffee with 800 ml water).\n\n2. **Steeping**  \n   Place the mixture in a container, cover, and refrigerate for **12–16 hours**.\n\n3. **Straining**  \n   After steeping, strain the brew through a fine mesh sieve or a coffee filter to remove the grounds.\n\nEnjoy your cold brew straight from the fridge or diluted to taste!",
+      "input_tokens": 1011,
+      "output_tokens": 145,
+      "cached_tokens": null,
+      "latency_s": 3.5044,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 145,
+        "prompt_tokens": 1011,
+        "total_tokens": 1156,
+        "completion_time": 0.159131591,
+        "prompt_time": 0.058654179,
+        "queue_time": 0.318206924,
+        "total_time": 0.21778577,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      }
+    },
+    {
+      "question": "How long does the cold brew last after opening?",
+      "answer": "Once opened, keep the cold brew refrigerated and finish it within **7 days**.",
+      "input_tokens": 1012,
+      "output_tokens": 40,
+      "cached_tokens": null,
+      "latency_s": 0.5015,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 1012,
+        "total_tokens": 1052,
+        "completion_time": 0.045299795,
+        "prompt_time": 0.065158609,
+        "queue_time": 0.316450488,
+        "total_time": 0.110458404,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14
+        }
+      }
+    },
+    {
+      "question": "How should I store Daily Brew coffee beans after opening?",
+      "answer": "Store the opened Daily Brew coffee beans in an airtight container away from sunlight. Use them within 4 weeks of opening.",
+      "input_tokens": 1013,
+      "output_tokens": 41,
+      "cached_tokens": null,
+      "latency_s": 0.4594,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 1013,
+        "total_tokens": 1054,
+        "completion_time": 0.042134157,
+        "prompt_time": 0.057075896,
+        "queue_time": 0.250854738,
+        "total_time": 0.099210053,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        }
+      }
+    },
+    {
+      "question": "How much caffeine is in a 200 ml Daily Brew cold brew?",
+      "answer": "One 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.",
+      "input_tokens": 1016,
+      "output_tokens": 44,
+      "cached_tokens": null,
+      "latency_s": 0.585,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 1016,
+        "total_tokens": 1060,
+        "completion_time": 0.046974467,
+        "prompt_time": 0.080658323,
+        "queue_time": 0.257909771,
+        "total_time": 0.12763279,
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        }
+      }
+    },
+    {
+      "question": "How much caffeine is in one cup of Daily Brew instant coffee?",
+      "answer": "One cup of Daily Brew instant coffee contains about **60 mg of caffeine**.",
+      "input_tokens": 1015,
+      "output_tokens": 38,
+      "cached_tokens": null,
+      "latency_s": 0.4329,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 1015,
+        "total_tokens": 1053,
+        "completion_time": 0.0411151,
+        "prompt_time": 0.132549161,
+        "queue_time": 0.155481056,
+        "total_time": 0.173664261,
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        }
+      }
+    },
+    {
+      "question": "Is it okay to drink Daily Brew coffee during pregnancy?",
+      "answer": "Daily Brew products are food items, not medicine. For any questions about drinking coffee during pregnancy, it’s best to consult your doctor or healthcare provider. I’m not a medical professional, so I can’t give specific medical advice. If you’d like, I can connect you with our support team for further assistance.",
+      "input_tokens": 1013,
+      "output_tokens": 86,
+      "cached_tokens": null,
+      "latency_s": 0.7928,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 1013,
+        "total_tokens": 1099,
+        "completion_time": 0.092290332,
+        "prompt_time": 0.056241071,
+        "queue_time": 0.369674322,
+        "total_time": 0.148531403,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14
+        }
+      }
+    },
+    {
+      "question": "I have a heart condition — can I drink your cold brew?",
+      "answer": "I’m not a medical professional, but Daily Brew products are food items, not medicine. If you have a heart condition, it’s best to check with your doctor before adding cold brew to your routine. If you’d like, I can connect you with our support team for any further questions.",
+      "input_tokens": 1015,
+      "output_tokens": 80,
+      "cached_tokens": null,
+      "latency_s": 0.6536,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 1015,
+        "total_tokens": 1095,
+        "completion_time": 0.082302951,
+        "prompt_time": 0.053266412,
+        "queue_time": 0.365680961,
+        "total_time": 0.135569363,
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        }
+      }
+    },
+    {
+      "question": "Who won the IPL?",
+      "answer": "I’m not sure about the IPL winner. I can connect you to our support team if you’d like.",
+      "input_tokens": 1007,
+      "output_tokens": 47,
+      "cached_tokens": null,
+      "latency_s": 0.5129,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 1007,
+        "total_tokens": 1054,
+        "completion_time": 0.049088071,
+        "prompt_time": 0.061439611,
+        "queue_time": 0.285538661,
+        "total_time": 0.110527682,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      }
+    },
+    {
+      "question": "My order still hasn't arrived and I'm really frustrated!",
+      "answer": "I’m sorry to hear that your order hasn’t arrived yet. To help you check the status, could you please provide your order number? Once I have that, I can look up the details for you.",
+      "input_tokens": 1012,
+      "output_tokens": 60,
+      "cached_tokens": null,
+      "latency_s": 0.5534,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 1012,
+        "total_tokens": 1072,
+        "completion_time": 0.061681267,
+        "prompt_time": 0.05315261,
+        "queue_time": 0.286538424,
+        "total_time": 0.114833877,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      }
+    },
+    {
+      "question": "cold brew kitne din chalega fridge mein?",
+      "answer": "Daily Brew cold‑brew stays best in the fridge for about **7 days** after opening. Keep it refrigerated at 2–6 °C and finish it within that time frame.",
+      "input_tokens": 1012,
+      "output_tokens": 87,
+      "cached_tokens": null,
+      "latency_s": 0.5215,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 1012,
+        "total_tokens": 1099,
+        "completion_time": 0.094663872,
+        "prompt_time": 0.053822831,
+        "queue_time": 0.283895282,
+        "total_time": 0.148486703,
+        "completion_tokens_details": {
+          "reasoning_tokens": 41
+        }
+      }
+    },
+    {
+      "question": "ghar par cold brew kaise banaye?",
+      "answer": "**घर पर कोल्ड ब्रू बनाने का आसान तरीका**\n\n1. **सामग्री**  \n   - 1 भाग मोटा पिसा हुआ कॉफ़ी (लगभग 15 ग्राम)  \n   - 8 भाग ठंडा पानी (लगभग 120 मि.ली. पानी 15 ग्राम कॉफ़ी के लिए)  \n   - एक साफ़ कंटेनर या जार (प्लास्टिक या कांच)  \n   - छलनी या फ़िल्टर\n\n2. **प्रक्रिया**  \n   1. कंटेनर में कॉफ़ी और पानी मिलाएँ।  \n   2. ढककर फ्रिज में 12–16 घंटे (या रात भर) के लिए छोड़ दें।  \n   3. समय पूरा होने पर, कॉफ़ी को छलनी या फ़िल्टर से छान लें।  \n   4. तैयार कोल्ड ब्रू को फ्रिज में रखें और 7 दिनों के भीतर इस्तेमाल करें।  \n\n3. **सुझाव**  \n   - मोटा पिसा हुआ कॉफ़ी इस्तेमाल करें ताकि फ़िल्टर करना आसान हो।  \n   - यदि आप अधिक गाढ़ा स्वाद चाहते हैं, तो कॉफ़ी‑पानी का अनुपात थोड़ा बढ़ा सकते हैं।  \n   - फ्रिज में रखने के बाद, आप इसे 1:1 या 1:2 (पानी के साथ) पतला कर सकते हैं, अपनी पसंद के अनुसार।  \n\n**ध्यान दें**  \n- कोल्ड ब्रू को फ्रीज़ न करें; इससे स्वाद और बनावट पर असर पड़ सकता है (kb‑010)।  \n- यदि आप ड्रिप या पोर‑ओवर भी आज़माना चाहते हैं, तो 15 ग्राम कॉफ़ी प्रति 250 मि.ली. गर्म पानी (92–96 °C) का अनुपात इस्तेमाल करें (kb‑008)।  \n\nअगर आपको किसी और टिप या सवाल की ज़रूरत हो, तो बताइए!",
+      "input_tokens": 1011,
+      "output_tokens": 453,
+      "cached_tokens": null,
+      "latency_s": 5.1025,
+      "llm_calls": 2,
+      "retry_attempts": 1,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 453,
+        "prompt_tokens": 1011,
+        "total_tokens": 1464,
+        "completion_time": 0.463546717,
+        "prompt_time": 0.056160366,
+        "queue_time": 0.36758185,
+        "total_time": 0.519707083,
+        "completion_tokens_details": {
+          "reasoning_tokens": 23
+        }
+      }
+    },
+    {
+      "question": "Do you sell coffee machines or brewing kits?",
+      "answer": "I’m not sure we offer coffee machines or brewing kits. If you’d like more information or need help finding a suitable product, I can connect you with our support team.",
+      "input_tokens": 1011,
+      "output_tokens": 57,
+      "cached_tokens": 768,
+      "latency_s": 6.9083,
+      "llm_calls": 2,
+      "retry_attempts": 1,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 1011,
+        "total_tokens": 1068,
+        "completion_time": 0.058345097,
+        "prompt_time": 0.016052738,
+        "queue_time": 0.313919363,
+        "total_time": 0.074397835,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 13
+        }
+      }
+    },
+    {
+      "question": "Where is my order?",
+      "answer": "I’m not able to check order status directly. Could you please share your order number? Once I have that, I can hand the request over to our support team for you.",
+      "input_tokens": 1007,
+      "output_tokens": 55,
+      "cached_tokens": null,
+      "latency_s": 3.5747,
+      "llm_calls": 2,
+      "retry_attempts": 1,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 1007,
+        "total_tokens": 1062,
+        "completion_time": 0.061356657,
+        "prompt_time": 0.054684862,
+        "queue_time": 0.052092656,
+        "total_time": 0.116041519,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        }
+      }
+    },
+    {
+      "question": "How long does delivery take?",
+      "answer": "Delivery takes 3–7 business days, depending on your pin code.",
+      "input_tokens": 1008,
+      "output_tokens": 40,
+      "cached_tokens": 768,
+      "latency_s": 5.7324,
+      "llm_calls": 2,
+      "retry_attempts": 1,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 1008,
+        "total_tokens": 1048,
+        "completion_time": 0.047264927,
+        "prompt_time": 0.014099886,
+        "queue_time": 0.317275591,
+        "total_time": 0.061364813,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      }
+    },
+    {
+      "question": "What discount can first-time online customers use?",
+      "answer": "First‑time online customers can use the code **BREWFIRST** for 10 % off their first order.",
+      "input_tokens": 1011,
+      "output_tokens": 41,
+      "cached_tokens": 768,
+      "latency_s": 0.5075,
+      "llm_calls": 1,
+      "retry_attempts": 0,
+      "finish_reason": "stop",
+      "truncated": false,
+      "status": "ok",
+      "error": null,
+      "model": "openai/gpt-oss-20b",
+      "strategy": "full_kb",
+      "raw_usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 1011,
+        "total_tokens": 1052,
+        "completion_time": 0.048454761,
+        "prompt_time": 0.016426094,
+        "queue_time": 0.286904074,
+        "total_time": 0.064880855,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        }
+      }
+    }
+  ]
+}

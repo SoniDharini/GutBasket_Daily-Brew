@@ -1,0 +1,38 @@
+# Environment and secrets
+.env
+.env.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+pytest-cache-files-*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+.venv_fresh/
+venv/
+ENV/
+
+# Generated local compare dump (safe to regenerate)
+# Keep committed if desired for submission; uncomment to ignore:
+# comparison_latest.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local notes / exports that may contain secrets
+ai-logs/*.txt
+ai-logs/*.md
+!ai-logs/README.md
