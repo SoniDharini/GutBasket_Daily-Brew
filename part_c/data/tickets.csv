@@ -1,0 +1,18 @@
+ticket_id,created_at,customer_name,customer_phone,channel,message,status
+T501,2026-11-26T11:00:00,Asha R,9876500011,whatsapp,where is my order??,open
+T502,2026-11-26T12:30:00,Meera S,9876500033,email,"I never got my coffee, refund please",open
+T503,2026-12-02T21:00:00,Pooja P,9000000100,whatsapp,I want a refund for a damaged bottle.,open
+T504,2026-12-03T11:00:00,Pooja P,9000000100,email,I want a refund for a damaged bottle.,open
+T505,2026-12-02T20:00:00,Neha T,9000000101,whatsapp,Could you share an update on my order?,open
+T506,2026-12-02T18:00:00,Neha T,9000000101,whatsapp,I want a refund for a damaged bottle.,open
+T507,2026-12-01T23:00:00,Priya G,9000000355,whatsapp,Please help me find my order details.,open
+T508,2026-12-01T13:00:00,Isha P,9000000339,email,I want a refund for a damaged bottle.,open
+T509,2026-12-02T16:00:00,Isha K,9000000119,whatsapp,Could you share an update on my order?,open
+T510,2026-12-03T11:00:00,Arjun B,9000000172,email,I want a refund for a damaged bottle.,open
+T511,2026-12-03T09:00:00,Neha G,9000000214,email,I want a refund for a damaged bottle.,open
+T512,2026-12-01T12:00:00,Neha P,9000000107,whatsapp,Could you share an update on my order?,open
+T513,2026-12-03T18:00:00,Pooja P,9000000392,whatsapp,Could you share an update on my order?,open
+T514,2026-12-04T10:00:00,Sneha B,9000000242,email,Could you share an update on my order?,open
+T515,2026-12-02T16:00:00,Manish S,9000000247,whatsapp,I want a refund for a damaged bottle.,open
+T516,2026-12-02T08:00:00,Karan S,9000000150,email,Could you share an update on my order?,open
+T517,2026-12-04T07:00:00,Amit P,9000000197,whatsapp,Can someone check my delivery status?,open

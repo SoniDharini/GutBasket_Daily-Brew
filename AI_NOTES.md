@@ -2,6 +2,10 @@
 
 Document **real** incidents from this project’s development. Do not invent examples.
 
+## Part C notes
+
+_(Add new genuine incidents below after Part C work. Do not invent.)_
+
 ## Three places the AI got something wrong (or sub-optimal)
 
 ### 1. _(pending — fill during/after development)_

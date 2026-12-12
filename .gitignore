@@ -1,6 +1,8 @@
 # Environment and secrets
 .env
 .env.local
+part_b/.env
+part_c/.env
 *.pem
 
 # Python
@@ -22,9 +24,10 @@ htmlcov/
 venv/
 ENV/
 
-# Generated local compare dump (safe to regenerate)
-# Keep committed if desired for submission; uncomment to ignore:
-# comparison_latest.json
+# Part C generated databases (never commit)
+part_c/daily_brew.db
+part_c/**/*.db
+*.db-journal
 
 # OS / editor
 .DS_Store

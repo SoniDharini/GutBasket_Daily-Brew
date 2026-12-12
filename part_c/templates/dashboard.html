@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Brew — Support Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">Daily Brew</p>
+      <h1>Support Desk</h1>
+      <p class="sub">Order lookup, open tickets, and delay flags — Part C</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats" aria-live="polite">
+      <article><span class="label">Total orders</span><strong id="stat-orders">—</strong></article>
+      <article><span class="label">Open tickets</span><strong id="stat-tickets">—</strong></article>
+      <article><span class="label">Potential delays</span><strong id="stat-delays">—</strong></article>
+      <article><span class="label">Multi-ticket customers</span><strong id="stat-multi">—</strong></article>
+    </section>
+    <p class="note" id="proxy-note">
+      Shipment-age warnings use <code>created_at</code> as a proxy because <code>shipped_at</code> is not in the dataset.
+    </p>
+
+    <section class="panel">
+      <h2>Order search</h2>
+      <p class="hint">Search by phone, order ID, or AWB</p>
+      <form id="search-form" class="search-row">
+        <input id="search-q" type="search" placeholder="e.g. 9876500011, DB10231, DL883201" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-status" class="status" role="status"></div>
+      <div id="customer-box" class="hidden"></div>
+      <div id="orders-box"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Open tickets</h2>
+      <div class="pager-row">
+        <label>Per page
+          <select id="tickets-per-page">
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+        <div class="pager" id="tickets-pager"></div>
+      </div>
+      <div id="tickets-status" class="status" role="status"></div>
+      <div id="tickets-box"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Flagged cases</h2>
+      <div class="pager-row">
+        <label>Per page
+          <select id="flags-per-page">
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+        <div class="pager" id="flags-pager"></div>
+      </div>
+      <div id="flags-status" class="status" role="status"></div>
+      <div class="flags-grid">
+        <div>
+          <h3>Potential shipping delays</h3>
+          <div id="delay-box"></div>
+        </div>
+        <div>
+          <h3>Multiple open tickets</h3>
+          <div id="multi-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
