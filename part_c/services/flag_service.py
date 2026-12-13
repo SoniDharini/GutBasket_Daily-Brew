@@ -8,6 +8,7 @@ from typing import Any, Optional
 import sqlite3
 
 from part_c import config
+from part_c.services.format_utils import format_datetime
 
 
 def parse_created_at(value: str) -> datetime:
@@ -45,14 +46,15 @@ def order_flags(
         order["created_at"] if not isinstance(order, dict) else order.get("created_at")
     )
     if is_shipped_delay(str(status), str(created), reference=reference):
+        ref = reference or config.get_reference_datetime()
+        age_days = int((ref - parse_created_at(str(created))).total_seconds() // 86400)
         flags.append(
             {
                 "code": "shipped_delay",
-                "label": "Potential shipping delay (based on order age)",
+                "label": "Potential shipping delay",
                 "detail": (
-                    "Order is still marked shipped and created_at is more than "
-                    f"{config.SHIPPED_DELAY_DAYS} days before the reference date. "
-                    "created_at is used as a proxy because shipped_at is unavailable."
+                    f"Order created {age_days} days ago; still marked shipped — "
+                    "potential shipping delay."
                 ),
             }
         )
@@ -136,5 +138,10 @@ def flag_summary(
         "limitation": (
             "Shipment age uses created_at as a proxy; shipped_at is not in the dataset."
         ),
-        "reference_datetime": (reference or config.get_reference_datetime()).isoformat(),
+        "reference_datetime": (reference or config.get_reference_datetime()).isoformat(
+            timespec="seconds"
+        ),
+        "reference_datetime_display": format_datetime(
+            (reference or config.get_reference_datetime()).isoformat(timespec="seconds")
+        ),
     }

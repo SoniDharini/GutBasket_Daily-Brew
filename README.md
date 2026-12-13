@@ -1,36 +1,85 @@
-# Daily Brew Assessment — Parts B & C
+# Daily Brew — Parts B & C
 
-Monorepo with two **independent** projects:
+Monorepo for the Daily Brew assessment. Two **independent** projects share this repository but **never import each other**.
 
-| Folder | Project |
-|--------|---------|
-| [`part_b/`](part_b/README.md) | Brew Buddy — cheaper AI support (BM25 + order shortcuts) with measured benchmarks |
-| [`part_c/`](part_c/README.md) | “Where is my order?” support desk (SQLite + Flask dashboard, **no LLM**) |
+| Folder | What it is | Uses LLM? |
+|--------|------------|-----------|
+| [`part_b/`](part_b/README.md) | **Brew Buddy** — cheaper AI support vs a full-KB baseline, with real Groq measurements | Yes (Groq) |
+| [`part_c/`](part_c/README.md) | **Support desk** — order search, open tickets, template replies, delay flags | No |
 
-Root docs: `AGENTS.md`, `AI_NOTES.md`, `ai-logs/`.
-
-**Rule:** `part_b` and `part_c` must never import each other.
+Root docs that stay here: `AGENTS.md` (agent rules), `AI_NOTES.md`, `ai-logs/`.
 
 ---
 
-## Part B (quick)
+## Repository structure
+
+```
+GutBasket_Daily-Brew/
+├── README.md                 ← this file (overall overview)
+├── AGENTS.md                 ← hard rules for agents / contributors
+├── AI_NOTES.md
+├── ai-logs/
+├── part_b/                   ← Brew Buddy (Python package brewbuddy)
+│   ├── README.md
+│   ├── baseline.py           ← full-KB baseline runner / chat
+│   ├── run_improved.py       ← BM25 + shortcuts optimized runner / chat
+│   ├── compare.py            ← side-by-side token/latency comparison
+│   ├── results_*.json        ← frozen benchmark outputs (do not overwrite casually)
+│   ├── kb/                   ← knowledge base JSON
+│   ├── eval/                 ← frozen questions, scores, freeze notes
+│   ├── src/brewbuddy/        ← library code (retrieval, LLM, metrics, optional API)
+│   └── tests/
+└── part_c/                   ← Support desk (Flask + SQLite)
+    ├── README.md
+    ├── app.py                ← Flask entry: python -m part_c.app
+    ├── config.py / database.py
+    ├── services/             ← search, tickets, replies, flags, formatting
+    ├── routes/               ← JSON APIs
+    ├── templates/ + static/  ← dashboard HTML/CSS/JS
+    ├── scripts/              ← generate_data, seed_database, scale_test
+    ├── data/                 ← orders.csv, tickets.csv
+    └── tests/
+```
+
+**Hard rule:** `part_b` must not import `part_c`, and `part_c` must not import `part_b` / `brewbuddy`.
+
+---
+
+## How the pieces work together
+
+They solve **different** problems for the same fictional brand:
+
+1. **Part B (Brew Buddy)** answers customer questions with Groq. The baseline stuffs the whole knowledge base into the prompt. The improved path retrieves a small BM25 slice and uses rule shortcuts for order-status style questions, then measures real token/latency savings on a frozen eval set.
+2. **Part C (Support desk)** is an agent UI with **no LLM**. Agents search orders by phone / order ID / AWB, review open tickets, copy suggested replies built from **real DB status + complaint intent**, and see delay / multi-ticket flags.
+
+Both default optional HTTP servers use **port 5000** — run only one at a time.
+
+---
+
+## Quick start — Part B
+
+From the **repository root**:
 
 ```bash
 python -m pip install -e ./part_b
+copy part_b\.env.example part_b\.env
+# Edit part_b/.env and set GROQ_API_KEY
+```
+
+```bash
 cd part_b
-# copy .env.example → .env and set GROQ_API_KEY
 python compare.py
 python -m pytest -q --ignore=tests/test_live_groq.py
 python run_improved.py --chat
 ```
 
-**Measured (frozen files, hashes verified after move):** avg input tokens 1011.60 → 306.00 (**−69.75%**). Cost and manual quality columns remain pending until you fill pricing + `eval/manual_scores.csv`.
-
-Details: [part_b/README.md](part_b/README.md)
+Full commands, frozen hashes, and what each file does: **[part_b/README.md](part_b/README.md)**.
 
 ---
 
-## Part C (quick)
+## Quick start — Part C
+
+From the **repository root**:
 
 ```bash
 python -m pip install -r part_c/requirements.txt
@@ -39,34 +88,49 @@ python -m part_c.scripts.seed_database
 python -m part_c.app
 ```
 
-Dashboard: http://127.0.0.1:5000
+Open http://127.0.0.1:5000
 
 ```bash
 python -m pytest part_c/tests -v
 python -m part_c.scripts.scale_test
 ```
 
-**Latest:** 28 Part C tests passed. 100k-order local search ~0.3–0.8 ms median; EXPLAIN uses indexes.
+**Important:** Flask does not auto-reload. After code changes, stop the old `python -m part_c.app` process and start it again (or you may see stale replies).
 
-Details: [part_c/README.md](part_c/README.md)
-
----
-
-## Architecture snapshot
-
-- **Part B:** Groq `openai/gpt-oss-20b`, shared KB formatter, BM25 top-3 + rule-based order status, honest metrics.  
-- **Part C:** CSV → SQLite → services → Flask JSON + single-page desk. Delay flag uses `created_at` as **shipped_at proxy**.
+Full setup, API, data rules, and checks: **[part_c/README.md](part_c/README.md)**.
 
 ---
 
-## What another week would improve
+## What to check after setup
 
-- Finish Part B manual scoring + verified ₹ pricing  
-- Part C real `shipped_at`, ticket workflow, UI e2e tests  
-- Shared design tokens only via copy (still no cross-imports)
+| Check | Part B | Part C |
+|-------|--------|--------|
+| Install works | `python -c "import brewbuddy"` from root after editable install | `python -c "import part_c"` from root |
+| Automated tests | `cd part_b && python -m pytest -q --ignore=tests/test_live_groq.py` | `python -m pytest part_c/tests -v` |
+| Interactive / UI | `python run_improved.py --chat` | Browser dashboard + search `9876500011` |
+| Benchmarks | Frozen `results_*.json` + `compare.py` (do not overwrite without approval) | `python -m part_c.scripts.scale_test` (temp 100k DB) |
+| Sample sanity | Eval questions in `part_b/eval/` | T501/T502 + Asha phone `9876500011` → DB10233, DB10231 |
 
 ---
 
-## Port note
+## Measured highlights (do not invent new numbers)
 
-Both optional servers default to **5000**. Run only one at a time.
+**Part B (frozen files):** average input tokens **1011.60 → 306.00** (~**69.75%** reduction). Manual quality scores and ₹ pricing columns remain pending until filled in `part_b/eval/`.
+
+**Part C (latest local runs):** pytest suite green; 100k-order search microbenchmark uses SQLite indexes (`EXPLAIN … USING INDEX`). See `part_c/README.md` for the latest table.
+
+---
+
+## Secrets & artifacts
+
+- Groq key: `part_b/.env` only (gitignored). Never commit secrets.
+- Part C SQLite: `part_c/daily_brew.db` is local; do not commit DB files.
+- Do not overwrite Part B `results_baseline.json` / `results_improved.json` without explicit approval.
+
+---
+
+## Further reading
+
+- [part_b/README.md](part_b/README.md) — Brew Buddy setup, run, test, structure  
+- [part_c/README.md](part_c/README.md) — Support desk setup, run, test, API, data  
+- [AGENTS.md](AGENTS.md) — contributor / agent constraints  

@@ -8,8 +8,10 @@ from pathlib import Path
 from flask import Flask, render_template
 
 from part_c import config
-from part_c.database import seed_database
+from part_c.database import get_connection, seed_database
 from part_c.routes import order_bp, ticket_bp
+from part_c.services.format_utils import format_count
+from part_c.services.order_service import dashboard_counts
 
 
 def create_app(
@@ -24,7 +26,11 @@ def create_app(
         static_folder=str(config.PART_C_DIR / "static"),
     )
     app.config["DB_PATH"] = Path(db_path) if db_path else config.DB_PATH
-    app.config["REFERENCE_DATETIME"] = reference_datetime
+    app.config["REFERENCE_DATETIME"] = (
+        reference_datetime
+        if reference_datetime is not None
+        else config.get_reference_datetime()
+    )
 
     if auto_seed and not app.config["DB_PATH"].is_file():
         if config.ORDERS_CSV.is_file() and config.TICKETS_CSV.is_file():
@@ -35,7 +41,22 @@ def create_app(
 
     @app.get("/")
     def dashboard():
-        return render_template("dashboard.html")
+        # Seed summary cards from DB so they are not stuck on "—" if JS is slow/fails.
+        stats = {
+            "total_orders": "—",
+            "open_tickets": "—",
+            "delayed_shipments": "—",
+            "multiple_open_ticket_customers": "—",
+        }
+        try:
+            with get_connection(app.config["DB_PATH"]) as conn:
+                raw = dashboard_counts(
+                    conn, reference=app.config.get("REFERENCE_DATETIME")
+                )
+                stats = {key: format_count(value) for key, value in raw.items()}
+        except Exception:
+            pass
+        return render_template("dashboard.html", stats=stats)
 
     return app
 

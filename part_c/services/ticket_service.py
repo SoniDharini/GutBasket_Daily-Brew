@@ -6,8 +6,15 @@ from typing import Any, Optional
 
 import sqlite3
 
-from part_c.services.flag_service import order_flags
-from part_c.services.format_utils import enrich_order_for_display, format_datetime
+from part_c.services.flag_service import (
+    customers_with_multiple_open_tickets,
+    order_flags,
+)
+from part_c.services.format_utils import (
+    enrich_order_for_display,
+    format_channel,
+    format_datetime,
+)
 from part_c.services.order_service import orders_for_phone
 from part_c.services.reply_service import suggest_reply
 
@@ -47,13 +54,18 @@ def list_open_tickets(
     page: int = 1,
     per_page: int = 10,
 ) -> dict[str, Any]:
+    # Oldest first so original sample tickets (T501/T502) appear on page 1.
     rows = conn.execute(
         """
         SELECT * FROM tickets
         WHERE lower(status) = 'open'
-        ORDER BY created_at DESC, ticket_id DESC
+        ORDER BY created_at ASC, ticket_id ASC
         """
     ).fetchall()
+
+    multi_phones = {
+        c["customer_phone"] for c in customers_with_multiple_open_tickets(conn)
+    }
 
     results: list[dict[str, Any]] = []
     for row in rows:
@@ -74,6 +86,17 @@ def list_open_tickets(
         )
 
         flags = list(latest.get("flags", []) if latest else [])
+        if ticket["customer_phone"] in multi_phones:
+            flags.append(
+                {
+                    "code": "multiple_open_tickets",
+                    "label": "Multiple open tickets",
+                    "detail": (
+                        "This customer has more than one open ticket. "
+                        "Coordinate replies so the customer is not given conflicting updates."
+                    ),
+                }
+            )
         results.append(
             {
                 "ticket_id": ticket["ticket_id"],
@@ -82,10 +105,15 @@ def list_open_tickets(
                 "customer_name": ticket["customer_name"],
                 "customer_phone": ticket["customer_phone"],
                 "channel": ticket["channel"],
+                "channel_display": format_channel(ticket["channel"]),
                 "message": ticket["message"],
                 "status": ticket["status"],
                 "latest_order": latest,
-                "latest_order_status": latest.get("status") if latest else None,
+                "latest_order_status": (
+                    latest.get("status_display") or latest.get("status")
+                    if latest
+                    else None
+                ),
                 "suggested_reply": suggested["reply"],
                 "reply_intent": suggested["intent"],
                 "warnings": older_warnings,

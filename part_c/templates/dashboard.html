@@ -17,14 +17,16 @@
 
   <main class="wrap">
     <section class="stats" id="stats" aria-live="polite">
-      <article><span class="label">Total orders</span><strong id="stat-orders">—</strong></article>
-      <article><span class="label">Open tickets</span><strong id="stat-tickets">—</strong></article>
-      <article><span class="label">Potential delays</span><strong id="stat-delays">—</strong></article>
-      <article><span class="label">Multi-ticket customers</span><strong id="stat-multi">—</strong></article>
+      <article><span class="label">Total orders</span><strong id="stat-orders">{{ stats.total_orders }}</strong></article>
+      <article><span class="label">Open tickets</span><strong id="stat-tickets">{{ stats.open_tickets }}</strong></article>
+      <article><span class="label">Potential delays</span><strong id="stat-delays">{{ stats.delayed_shipments }}</strong></article>
+      <article><span class="label">Multi-ticket customers</span><strong id="stat-multi">{{ stats.multiple_open_ticket_customers }}</strong></article>
     </section>
     <p class="note" id="proxy-note">
       Shipment-age warnings use <code>created_at</code> as a proxy because <code>shipped_at</code> is not in the dataset.
+      Exactly 7 days does not flag; more than 7 days does.
     </p>
+    <div id="stats-status" class="status" role="status"></div>
 
     <section class="panel">
       <h2>Order search</h2>
@@ -43,13 +45,13 @@
       <div class="pager-row">
         <label>Per page
           <select id="tickets-per-page">
-            <option value="10" selected>10</option>
-            <option value="20">20</option>
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
           </select>
         </label>
         <div class="pager" id="tickets-pager"></div>
       </div>
-      <div id="tickets-status" class="status" role="status"></div>
+      <div id="tickets-status" class="status" role="status">Loading tickets…</div>
       <div id="tickets-box"></div>
     </section>
 
@@ -64,7 +66,7 @@
         </label>
         <div class="pager" id="flags-pager"></div>
       </div>
-      <div id="flags-status" class="status" role="status"></div>
+      <div id="flags-status" class="status" role="status">Loading flags…</div>
       <div class="flags-grid">
         <div>
           <h3>Potential shipping delays</h3>

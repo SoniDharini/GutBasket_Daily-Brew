@@ -29,8 +29,11 @@ def api_search():
 
 @order_bp.get("/api/stats")
 def api_stats():
+    from part_c.services.format_utils import format_count
+
     db_path = current_app.config["DB_PATH"]
     reference = current_app.config.get("REFERENCE_DATETIME")
     with get_connection(db_path) as conn:
         counts = dashboard_counts(conn, reference=reference)
-    return jsonify({"ok": True, "stats": counts}), 200
+    display = {f"{key}_display": format_count(value) for key, value in counts.items()}
+    return jsonify({"ok": True, "stats": {**counts, **display}}), 200
