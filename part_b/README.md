@@ -57,6 +57,7 @@ From the **repository root**:
 ```bash
 cd part_b
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1  
 python -m pip install -e .
 copy .env.example .env
 ```
